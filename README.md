@@ -43,7 +43,7 @@ call once logging was enabled). It now has a regression test.
 | GitHub (always) | `get_repo_summary`, `list_open_pull_requests` | `repo:read` |
 | Code (`WORKSPACE_ROOT`) | `search_code`, `read_file` | `code:search`, `code:read` |
 | Dependencies (`WORKSPACE_ROOT`) | `analyze_dependencies`, `check_vulnerabilities` (OSV) | `deps:read` |
-| Docs / RAG (`DOCS_DIR`) | `search_docs` (BM25), `read_doc`, resource `docs://index` | `docs:read` |
+| Docs / RAG (`DOCS_DIR`) | `search_docs` (hybrid BM25 + embeddings), `read_doc`, resource `docs://index` | `docs:read` |
 | Database (`DATABASE_PATH`) | `list_tables`, `describe_table`, `query_database` | `db:query` |
 | Tests (`ENABLE_TEST_RUNNER`) | `run_tests` (Docker sandbox) | `tests:run` |
 | Prompts | `code_review`, `dependency_audit`, `incident_triage` | - |
@@ -107,6 +107,26 @@ curl -H "Authorization: Bearer $TOKEN" localhost:8000/metrics
 For production use an identity provider: `DEVTOOLS_JWT_JWKS_URL` with `DEVTOOLS_JWT_ALGORITHMS=RS256`.
 Containers: `docker compose up --build`. Cloud Run: `deploy/cloudrun/`. See `.env.example` for all settings.
 
+## Retrieval (RAG)
+
+`search_docs` runs **hybrid retrieval**: BM25 keyword ranking and embedding similarity are fused with
+Reciprocal Rank Fusion, so exact identifiers and loosely worded questions both work.
+
+| Mode | Best for |
+|---|---|
+| `hybrid` (default) | most questions |
+| `keyword` | exact terms, error codes, identifiers |
+| `semantic` | different wording, typos |
+
+- **Offline by default.** The built-in `hashing` embedder needs no downloads or API keys. It is
+  lexical (typos, word forms), not a semantic model.
+- **Real semantic model, opt-in.** `pip install -e ".[embeddings]"` and set
+  `DEVTOOLS_EMBEDDER=fastembed` (default model `BAAI/bge-small-en-v1.5`, downloaded on first use).
+- **Measured, not assumed.** `python evals/run_retrieval_eval.py` compares keyword, semantic and
+  hybrid on 36 labeled queries, and CI fails on regressions. Results and caveats:
+  [`docs/retrieval-eval.md`](docs/retrieval-eval.md).
+- **Cheap re-indexing.** Embeddings are cached by content hash, so only changed chunks are re-embedded.
+
 ## Security
 
 Threats, mitigations and the tests that verify each one: [`docs/threat-model.md`](docs/threat-model.md).
@@ -121,7 +141,8 @@ Prometheus metrics `devtools_tool_calls_total`, `devtools_tool_latency_seconds`,
 ## Roadmap
 
 - [x] Foundation, security core, read tools, BM25 RAG, SQL gateway, test sandbox, observability, deploy, evals
-- [ ] Embeddings + pgvector hybrid retrieval (RRF)
+- [x] Hybrid retrieval (BM25 + embeddings, RRF) with a retrieval eval
+- [ ] pgvector backend for large corpora
 - [ ] Redis-backed rate limiting for multi-replica fairness
 - [ ] Postgres gateway, OpenTelemetry traces, LLM-driven agent evals
 

@@ -1,0 +1,6 @@
+{
+  "hybrid_mrr_min": 0.65,
+  "hybrid_hit3_min": 0.68,
+  "max_loss_vs_keyword": 0.02,
+  "category_hybrid_mrr_min": { "exact": 0.95, "typo": 0.60, "paraphrase": 0.35 }
+}

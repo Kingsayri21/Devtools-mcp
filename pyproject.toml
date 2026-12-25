@@ -16,6 +16,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+embeddings = [
+    "fastembed>=0.3",
+]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
@@ -60,3 +63,7 @@ files = ["src"]
 [[tool.mypy.overrides]]
 module = ["devtools_mcp.server"]
 disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = ["fastembed", "fastembed.*"]
+ignore_missing_imports = true

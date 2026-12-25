@@ -13,6 +13,7 @@ from devtools_mcp.auth.middleware import SecurityMiddleware
 from devtools_mcp.config import Settings, get_settings
 from devtools_mcp.observability.logging import configure_logging
 from devtools_mcp.observability.metrics import render_metrics
+from devtools_mcp.rag.embeddings import make_embedder
 from devtools_mcp.rag.index import DocsIndex
 from devtools_mcp.security.ratelimit import TokenBucketLimiter
 from devtools_mcp.services.database import ReadOnlyDatabase
@@ -63,7 +64,8 @@ def build_server(settings: Settings | None = None, github: GitHubClient | None =
                 make_test_tools(ws, image=s.test_image, timeout_seconds=s.test_timeout_seconds)
             )
     if s.docs_dir:
-        docs = make_docs_tools(DocsIndex(s.docs_dir))
+        embedder = make_embedder(s.embedder, s.embedding_model)
+        docs = make_docs_tools(DocsIndex(s.docs_dir, embedder=embedder))
         register({k: v for k, v in docs.items() if k != "docs_index"})
         mcp.resource("docs://index", name="docs_index")(docs["docs_index"])
     if s.database_path:
