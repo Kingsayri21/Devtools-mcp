@@ -46,7 +46,7 @@ def build_docker_command(
         "256",
         "--read-only",
         "--tmpfs",
-        "/tmp:rw,size=64m",  # noqa: S108
+        "/sandbox-tmp:rw,size=64m",
         "--cap-drop",
         "ALL",
         "--security-opt",
@@ -54,9 +54,9 @@ def build_docker_command(
         "--user",
         "65534:65534",
         "-e",
-        "HOME=/tmp",
+        "HOME=/sandbox-tmp",
         "-e",
-        "PYTHONDONTWRITEBYTECODE=1",  # noqa: S108
+        "PYTHONDONTWRITEBYTECODE=1",
         "-v",
         f"{source_dir.as_posix()}:/work:ro",
         "-w",
