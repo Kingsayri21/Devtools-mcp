@@ -76,7 +76,8 @@ class DocsIndex:
         if not query.strip() or len(query) > 300:
             raise InvalidInputError("Query must be 1-300 characters.")
         self._ensure_fresh()
-        assert self._bm25 is not None  # noqa: S101
+        if self._bm25 is None:
+            raise RuntimeError("Documentation index was not initialized.")
         top_k = max(1, min(top_k, 20))
         hits = self._bm25.search(tokenize(query), top_k)
         return [

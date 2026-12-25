@@ -26,6 +26,8 @@ def test_command_has_all_isolation_flags():
         assert flag in joined
     assert cmd[-1] == "tests/test_a.py::t"
     assert "--privileged" not in cmd and "docker.sock" not in joined
+    assert "/sandbox-tmp:rw,size=64m" in cmd
+    assert "/tmp:" not in cmd
 
 
 @pytest.mark.parametrize("bad", ["--rootdir=/", "-k x", "a b", "x;rm -rf /", "$(id)", "a" * 201])
