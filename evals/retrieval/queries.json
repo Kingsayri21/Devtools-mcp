@@ -1,0 +1,362 @@
+[
+  {
+    "q": "how do I rotate an API key",
+    "category": "exact",
+    "relevant": [
+      [
+        "authentication.md",
+        "API keys"
+      ]
+    ]
+  },
+  {
+    "q": "which requests per minute limit applies to search endpoints",
+    "category": "exact",
+    "relevant": [
+      [
+        "rate-limits.md",
+        "Default limits"
+      ]
+    ]
+  },
+  {
+    "q": "rollback procedure after a bad release",
+    "category": "exact",
+    "relevant": [
+      [
+        "deployment.md",
+        "Rollback procedure"
+      ]
+    ]
+  },
+  {
+    "q": "point-in-time recovery backups",
+    "category": "exact",
+    "relevant": [
+      [
+        "database.md",
+        "Backups and restore"
+      ]
+    ]
+  },
+  {
+    "q": "severity levels definitions",
+    "category": "exact",
+    "relevant": [
+      [
+        "incident-response.md",
+        "Severity levels"
+      ]
+    ]
+  },
+  {
+    "q": "verify webhook HMAC signature",
+    "category": "exact",
+    "relevant": [
+      [
+        "webhooks.md",
+        "Signature verification"
+      ]
+    ]
+  },
+  {
+    "q": "failed payments retry schedule",
+    "category": "exact",
+    "relevant": [
+      [
+        "billing.md",
+        "Failed payments"
+      ]
+    ]
+  },
+  {
+    "q": "how long are application logs kept",
+    "category": "exact",
+    "relevant": [
+      [
+        "data-retention.md",
+        "Retention periods"
+      ]
+    ]
+  },
+  {
+    "q": "code review etiquette",
+    "category": "exact",
+    "relevant": [
+      [
+        "onboarding.md",
+        "Code review etiquette"
+      ]
+    ]
+  },
+  {
+    "q": "p99 latency alert threshold",
+    "category": "exact",
+    "relevant": [
+      [
+        "observability.md",
+        "Alert thresholds"
+      ]
+    ]
+  },
+  {
+    "q": "PgBouncer connection pool size",
+    "category": "exact",
+    "relevant": [
+      [
+        "database.md",
+        "Connection pooling"
+      ]
+    ]
+  },
+  {
+    "q": "token lifetime of 60 minutes",
+    "category": "exact",
+    "relevant": [
+      [
+        "authentication.md",
+        "Token expiry and refresh"
+      ]
+    ]
+  },
+  {
+    "q": "my login credential stopped working after an hour",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "authentication.md",
+        "Token expiry and refresh"
+      ]
+    ]
+  },
+  {
+    "q": "what happens when a customer's card is declined",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "billing.md",
+        "Failed payments"
+      ]
+    ]
+  },
+  {
+    "q": "undo a bad release",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "deployment.md",
+        "Rollback procedure"
+      ]
+    ]
+  },
+  {
+    "q": "for how many days are our server diagnostics retained",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "data-retention.md",
+        "Retention periods"
+      ]
+    ]
+  },
+  {
+    "q": "who gets woken up at 3am if nobody answers",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "incident-response.md",
+        "On-call escalation"
+      ]
+    ]
+  },
+  {
+    "q": "make sure incoming callbacks really came from us",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "webhooks.md",
+        "Signature verification"
+      ]
+    ]
+  },
+  {
+    "q": "my app needs to handle a much larger volume, who do I talk to",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "rate-limits.md",
+        "Requesting higher limits"
+      ]
+    ]
+  },
+  {
+    "q": "copy of the data to recover from a disaster",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "database.md",
+        "Backups and restore"
+      ]
+    ]
+  },
+  {
+    "q": "tracking a user action as it hops between microservices",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "observability.md",
+        "Distributed tracing"
+      ]
+    ]
+  },
+  {
+    "q": "setting up my new work computer",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "onboarding.md",
+        "Laptop setup"
+      ]
+    ]
+  },
+  {
+    "q": "getting my money back after buying a yearly subscription",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "billing.md",
+        "Refund policy"
+      ]
+    ]
+  },
+  {
+    "q": "turn a capability on for 5% of users without shipping new code",
+    "category": "paraphrase",
+    "relevant": [
+      [
+        "deployment.md",
+        "Feature flags"
+      ]
+    ]
+  },
+  {
+    "q": "authentification tokan expiery",
+    "category": "typo",
+    "relevant": [
+      [
+        "authentication.md",
+        "Token expiry and refresh"
+      ]
+    ]
+  },
+  {
+    "q": "databse migrasion safty",
+    "category": "typo",
+    "relevant": [
+      [
+        "database.md",
+        "Schema migrations"
+      ]
+    ]
+  },
+  {
+    "q": "retrys for webhok delivry",
+    "category": "typo",
+    "relevant": [
+      [
+        "webhooks.md",
+        "Retries and delivery guarantees"
+      ]
+    ]
+  },
+  {
+    "q": "rate limitting burts bucket",
+    "category": "typo",
+    "relevant": [
+      [
+        "rate-limits.md",
+        "Burst handling"
+      ]
+    ]
+  },
+  {
+    "q": "incidnt severty levles",
+    "category": "typo",
+    "relevant": [
+      [
+        "incident-response.md",
+        "Severity levels"
+      ]
+    ]
+  },
+  {
+    "q": "encrypton at rest keys rotaton",
+    "category": "typo",
+    "relevant": [
+      [
+        "data-retention.md",
+        "Encryption at rest"
+      ]
+    ]
+  },
+  {
+    "q": "refud policy anual plans",
+    "category": "typo",
+    "relevant": [
+      [
+        "billing.md",
+        "Refund policy"
+      ]
+    ]
+  },
+  {
+    "q": "strutured loging json",
+    "category": "typo",
+    "relevant": [
+      [
+        "observability.md",
+        "Structured logging"
+      ]
+    ]
+  },
+  {
+    "q": "invoce plans monthley",
+    "category": "typo",
+    "relevant": [
+      [
+        "billing.md",
+        "Plans and invoices"
+      ]
+    ]
+  },
+  {
+    "q": "oncall escalaton pager",
+    "category": "typo",
+    "relevant": [
+      [
+        "incident-response.md",
+        "On-call escalation"
+      ]
+    ]
+  },
+  {
+    "q": "dashbord metrcs prometheus",
+    "category": "typo",
+    "relevant": [
+      [
+        "observability.md",
+        "Metrics and dashboards"
+      ]
+    ]
+  },
+  {
+    "q": "feture flag togle",
+    "category": "typo",
+    "relevant": [
+      [
+        "deployment.md",
+        "Feature flags"
+      ]
+    ]
+  }
+]

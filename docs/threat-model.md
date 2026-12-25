@@ -18,8 +18,13 @@ agent (the most important adversary), unauthenticated network attackers.
 | 10 | Secret leakage in logs/errors | Tokens held as `SecretStr`; audit arguments redacted and truncated; internal errors masked to a generic message with request-id correlation | `test_redact.py`, `test_guard_masks_unexpected_errors` |
 | 11 | Log injection | Client-supplied request ids accepted only if they match a strict charset | `test_hostile_request_id_is_replaced` |
 | 12 | Dependency/supply-chain compromise | `pip-audit`, `bandit`, `gitleaks` in CI; minimal pinned-by-lock container build; non-root image | CI |
+| 13 | Poisoned documents / indirect prompt injection through retrieved passages | Search output carries `untrusted: true` and an explicit notice; tool description repeats it; retrieval results never influence authorization (scopes come only from the token) | `test_results_are_labelled_untrusted_and_describe_the_retriever` |
+| 14 | Index resource exhaustion (huge corpora, repeated rebuilds, embedding cost) | `max_files`, `max_file_bytes` and `max_chunks` caps (index reports `truncated`); embeddings cached by content hash; rebuilds serialized by a lock and published as an atomic snapshot | `test_chunk_cap_marks_index_truncated`, `test_embedding_cache_only_embeds_changed_chunks`, `test_concurrent_searches_and_rebuilds_are_safe` |
+| 15 | Model supply chain (embedding weights downloaded at runtime) | Default embedder needs no downloads; `fastembed` is an opt-in extra with a pinned default model name; weights are fetched once and cached locally | design; documented in README |
 
 ## Known gaps / next steps
+- Retrieval quality on real, domain-specific corpora is unmeasured: the bundled query set is small and author-written (see `docs/retrieval-eval.md`).
+- Exact (brute-force) vector search is fine for tens of thousands of chunks; use pgvector/ANN beyond that.
 - Rate limiting is per-process; use a shared store (Redis) for multi-replica fairness.
 - Run `search_code`/RAG over *authorized* repositories only; add per-principal workspace roots for multi-tenant use.
 - No SIEM export yet: audit events are structured JSON on stderr (logger `devtools.audit`).

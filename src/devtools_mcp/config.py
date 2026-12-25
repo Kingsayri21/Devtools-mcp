@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     # --- optional capabilities: a tool group is only registered when configured ---
     workspace_root: Path | None = None
     docs_dir: Path | None = None
+    embedder: Literal["hashing", "fastembed"] = "hashing"  # fastembed needs [embeddings] extra
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
     database_path: Path | None = None
     db_max_rows: int = 200
     db_timeout_seconds: float = 3.0
