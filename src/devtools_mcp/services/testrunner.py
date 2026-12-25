@@ -15,6 +15,8 @@ from devtools_mcp.errors import InvalidInputError, UpstreamError
 
 _SELECTOR = re.compile(r"^[A-Za-z0-9_./:\[\]-]{1,200}$")
 MAX_OUTPUT = 20_000
+# Scratch space INSIDE the container (not a host path); bandit B108 is a false positive.
+_CONTAINER_TMPFS = "/tmp:rw,size=64m"  # nosec B108  # noqa: S108
 
 
 def validate_selector(selector: str | None) -> str | None:
@@ -46,7 +48,7 @@ def build_docker_command(
         "256",
         "--read-only",
         "--tmpfs",
-        "/tmp:rw,size=64m",  # noqa: S108
+        _CONTAINER_TMPFS,
         "--cap-drop",
         "ALL",
         "--security-opt",

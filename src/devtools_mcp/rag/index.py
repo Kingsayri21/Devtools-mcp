@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from devtools_mcp.errors import InvalidInputError
+from devtools_mcp.errors import DevToolsError, InvalidInputError
 from devtools_mcp.rag.bm25 import BM25Index, tokenize
 from devtools_mcp.rag.chunker import Chunk, chunk_text
 from devtools_mcp.services.workspace import SKIP_DIRS, is_binary_head, is_sensitive
@@ -76,7 +76,8 @@ class DocsIndex:
         if not query.strip() or len(query) > 300:
             raise InvalidInputError("Query must be 1-300 characters.")
         self._ensure_fresh()
-        assert self._bm25 is not None  # noqa: S101
+        if self._bm25 is None:  # unreachable after _ensure_fresh(); explicit instead of assert
+            raise DevToolsError("Documentation index is unavailable.")
         top_k = max(1, min(top_k, 20))
         hits = self._bm25.search(tokenize(query), top_k)
         return [
