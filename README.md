@@ -127,6 +127,23 @@ Reciprocal Rank Fusion, so exact identifiers and loosely worded questions both w
   [`docs/retrieval-eval.md`](docs/retrieval-eval.md).
 - **Cheap re-indexing.** Embeddings are cached by content hash, so only changed chunks are re-embedded.
 
+### Measured results
+
+36 labeled queries, MRR@5 (1.0 is perfect), using a real local model (`BAAI/bge-small-en-v1.5` via fastembed).
+
+| Query type | Keyword (BM25) | Semantic | Hybrid (RRF) |
+|---|---|---|---|
+| All queries | 0.654 | 0.739 | **0.751** |
+| Exact terms | 1.000 | 0.958 | **1.000** |
+| Paraphrased | 0.419 | 0.614 | **0.628** |
+| Typos | 0.542 | **0.646** | 0.625 |
+
+Hybrid puts the right passage first most often (Hit@1 0.69 vs 0.61 for keyword) and never loses on
+exact-term queries; pure semantic search has slightly better recall at k=3-5 on this set. With only 36
+queries, differences below about 0.03 MRR are within noise. Full tables:
+[`docs/retrieval-eval-fastembed.md`](docs/retrieval-eval-fastembed.md) (real model) and
+[`docs/retrieval-eval.md`](docs/retrieval-eval.md) (offline baseline that CI runs).
+
 ## Security
 
 Threats, mitigations and the tests that verify each one: [`docs/threat-model.md`](docs/threat-model.md).
